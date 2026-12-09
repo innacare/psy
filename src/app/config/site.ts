@@ -21,4 +21,4 @@ export const LINKS = {
   phone: '+380933076225',
 };
 
-export const PRICE = {amount: 1400, currency: 'UAH', minutes: 55};
+export const PRICE = {amount: 1600, currency: 'UAH', minutes: 55};
