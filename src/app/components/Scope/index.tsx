@@ -1,5 +1,4 @@
 import {Fragment} from 'react';
-import Image from 'next/image';
 import {LINKS, withBase} from 'config/site';
 import {scopeItems} from './utils';
 
@@ -18,7 +17,16 @@ const Scope = () => (
           <Fragment key={text}>
             <li className="book">
               <div className="ic">
-                <Image src={withBase(icon)} alt="" width={64} height={64} loading="lazy" />
+                <img
+                  src={withBase(icon.replace('.webp', '-128.webp'))}
+                  srcSet={`${withBase(icon.replace('.webp', '-128.webp'))} 128w, ${withBase(icon)} 240w`}
+                  sizes="64px"
+                  alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <h3>{text}</h3>
               <p>{details}</p>

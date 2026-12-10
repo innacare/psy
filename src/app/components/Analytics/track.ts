@@ -1,5 +1,6 @@
 // Події GA4. Поки відвідувач не дав згоду, gtag не завантажений і track нічого не робить.
-type Gtag = (command: 'event', name: string, params?: Record<string, string>) => void;
+type Params = Record<string, string | number | boolean>;
+type Gtag = (command: 'event', name: string, params?: Params) => void;
 
 export const CONSENT_KEY = 'cookie-consent';
 export const CONSENT_RESET_EVENT = 'cookie-consent-reset';
@@ -15,7 +16,7 @@ export const readConsent = (): Consent | null => {
   }
 };
 
-export const track = (name: string, params?: Record<string, string>) => {
+export const track = (name: string, params?: Params) => {
   const {gtag} = window as unknown as {gtag?: Gtag};
   gtag?.('event', name, params);
 };

@@ -2,6 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import Script from 'next/script';
+import {useReportWebVitals} from 'next/web-vitals';
 import {withBase} from 'config/site';
 import {CONSENT_KEY, CONSENT_RESET_EVENT, Consent, readConsent, track} from './track';
 
@@ -49,7 +50,24 @@ const useEvents = (enabled: boolean) => {
   }, [enabled]);
 };
 
+// Core Web Vitals реальних відвідувачів у GA4 (події LCP, INP, CLS). Без згоди track нічого не надсилає.
+// Колбек поза компонентом: стабільне посилання, інакше хук перереєструє слухачів і події задвояться.
+const VITALS = new Set(['LCP', 'INP', 'CLS']);
+
+const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({name, value, id, rating}) => {
+  if (!VITALS.has(name)) return;
+  track(name, {
+    value: Math.round(name === 'CLS' ? value * 1000 : value),
+    metric_id: id,
+    metric_value: value,
+    metric_rating: rating,
+    non_interaction: true,
+  });
+};
+
 const Analytics = () => {
+  useReportWebVitals(reportVitals);
+
   const [consent, setConsent] = useState<Consent | null | undefined>(undefined);
   const enabled = Boolean(GA_ID || CLARITY_ID);
   const granted = enabled && consent === 'granted';
