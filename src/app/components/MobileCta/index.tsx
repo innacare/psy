@@ -4,7 +4,7 @@ import './style.css';
 
 const MobileCta = () => (
   <div className="mbar">
-    <a className="btn" href={LINKS.booking} target="_blank" rel="noreferrer">
+    <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
       Записатися на консультацію
     </a>
   </div>

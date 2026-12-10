@@ -48,7 +48,7 @@ const CheckIn = () => {
                       <li key={topic}>{topic}</li>
                     ))}
                   </ul>
-                  <a className="btn" href={LINKS.booking} target="_blank" rel="noreferrer">
+                  <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
                     Обговорити на консультації
                   </a>
                   <small>Це не діагноз, а орієнтир для розмови.</small>

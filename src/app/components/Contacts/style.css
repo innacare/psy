@@ -4,17 +4,24 @@
   color: var(--soft);
 }
 
-.foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+.foot__official {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  padding: 24px 26px;
+  margin-bottom: 26px;
+}
+
+.foot__title {
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin-bottom: 14px;
 }
 
 .foot__soc {
+  list-style: none;
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .foot__soc a {
@@ -35,6 +42,34 @@
   height: 22px;
 }
 
+.foot__warn {
+  margin-top: 14px;
+  max-width: 640px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
 .foot__tel {
   font-weight: 700;
+}
+
+.foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.foot__legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot__legal a:hover {
+  color: var(--ink);
 }

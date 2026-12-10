@@ -1,23 +1,39 @@
 import Image from 'next/image';
-import {LINKS, withBase} from 'config/site';
+import {FOP_NAME, LINKS, PERSON_NAME, SOCIALS, withBase} from 'config/site';
 
 import './style.css';
 
 const Contacts = () => (
   <footer className="footer" id="contacts">
-    <div className="wrap foot">
-      <div className="foot__soc">
-        <a href={LINKS.instagram} target="_blank" rel="noreferrer me" aria-label="Instagram">
-          <Image src={withBase('/images/instagram_vector.svg')} alt="" width={22} height={22} />
-        </a>
-        <a href={LINKS.telegram} target="_blank" rel="noreferrer me" aria-label="Telegram">
-          <Image src={withBase('/images/telegram_vector.svg')} alt="" width={22} height={22} />
-        </a>
+    <div className="wrap">
+      <div className="foot__official">
+        <h2 className="foot__title">Мої офіційні сторінки</h2>
+        <ul className="foot__soc">
+          {SOCIALS.map(({id, name, href}) => (
+            <li key={id}>
+              <a href={href} target="_blank" rel="noreferrer me" aria-label={name} data-track={`click_${id}`}>
+                <Image src={withBase(`/images/${id}_vector.svg`)} alt="" width={22} height={22} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="foot__warn">
+          Інших акаунтів у мене немає. Я не пишу першою з пропозицією консультації і не прошу передоплату на картку
+          фізособи.
+        </p>
       </div>
-      <div>© 2026 Inna Larina. All rights reserved</div>
-      <a href={`tel:${LINKS.phone}`} className="foot__tel">
-        {LINKS.phone}
-      </a>
+      <div className="foot">
+        <a href={`tel:${LINKS.phone}`} className="foot__tel" data-track="click_phone">
+          {LINKS.phone}
+        </a>
+        <div className="foot__legal">
+          <span>
+            © {new Date().getFullYear()} {PERSON_NAME}
+          </span>
+          <span>{FOP_NAME}</span>
+          <a href={withBase('/privacy/')}>Політика конфіденційності</a>
+        </div>
+      </div>
     </div>
   </footer>
 );

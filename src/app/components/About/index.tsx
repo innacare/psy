@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import {LINKS, withBase} from 'config/site';
+import {LINKS, PRICE, QUALIFICATION_SHORT, withBase} from 'config/site';
 
 import './style.css';
 
@@ -21,29 +21,33 @@ const About = () => (
     </svg>
     <div className="wrap hero__grid">
       <div>
-        <div className="pill">🌿 Магістр клінічної психології</div>
+        <div className="pill">🌿 {QUALIFICATION_SHORT}</div>
         <h1>
-          Психологічна допомога у <mark>доказовому</mark> підході (КПТ)
+          Психолог онлайн <mark>Інна Ларіна</mark> — КПТ при тривозі, депресії, вигоранні
         </h1>
+        <p className="hero__sub">Психологічна допомога у доказовому підході (КПТ)</p>
         <p className="lead">
           Працюю з тривогою, депресивними станами та вигоранням. Допомагаю знайти внутрішній ресурс та навчитися керувати
           своїм життям за допомогою науково підтверджених методів.
         </p>
         <div className="hero__cta">
-          <a className="btn" href={LINKS.booking} target="_blank" rel="noreferrer">
+          <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
             Записатися на консультацію
           </a>
           <a className="btn btn--soft" href="#checkin">
             Що мене хвилює?
           </a>
         </div>
+        <a className="form-link" href={LINKS.form} target="_blank" rel="noreferrer" data-track="click_form">
+          Залишити заявку, я зв&apos;яжуся з вами
+        </a>
         <div className="facts">
           <div className="fact">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" />
             </svg>
-            Сесія 50 хв
+            Сесія {PRICE.minutes} хв
           </div>
           <div className="fact">
             <svg viewBox="0 0 24 24" aria-hidden="true">

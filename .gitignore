@@ -49,3 +49,7 @@ next-env.d.ts
 # OS
 Thumbs.db
 .claude/settings.local.json
+
+# client specs (private)
+*.pdf
+*ТЗ*

@@ -11,6 +11,7 @@ import Faq from 'components/Faq';
 import Final from 'components/Final';
 import Contacts from 'components/Contacts';
 import MobileCta from 'components/MobileCta';
+import JsonLd from 'components/JsonLd';
 
 const Main = () => (
   <>
@@ -29,6 +30,7 @@ const Main = () => (
     </main>
     <Contacts />
     <MobileCta />
+    <JsonLd />
   </>
 );
 

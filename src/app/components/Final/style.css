@@ -25,6 +25,13 @@
   margin-bottom: 30px;
 }
 
+.final__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .door {
   position: relative;
   width: min(320px, 100%);
@@ -138,7 +145,14 @@
     width: 100%;
   }
 
-  .door {
+  .final__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.door {
     height: 360px;
   }
 }

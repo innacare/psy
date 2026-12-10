@@ -135,6 +135,21 @@ h2 {
   background: var(--lilac);
 }
 
+.form-link {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(85, 66, 159, 0.35);
+  padding: 6px 4px;
+}
+
+.form-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .btn:focus-visible,
 a:focus-visible,
 button:focus-visible,

@@ -28,7 +28,7 @@ const Scope = () => (
         ))}
       </ul>
       <div className="center">
-        <a className="btn" href={LINKS.booking} target="_blank" rel="noreferrer">
+        <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
           Почати роботу
         </a>
       </div>

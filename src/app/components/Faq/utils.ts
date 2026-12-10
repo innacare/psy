@@ -1,3 +1,5 @@
+import {PRICE} from 'config/site';
+
 export const faqItems = [
   {
     question: 'Як проходить перша консультація?',
@@ -6,7 +8,7 @@ export const faqItems = [
   },
   {
     question: 'Скільки триває консультація?',
-    answer: 'Одна консультація триває 50-55 хвилин.',
+    answer: `Одна консультація триває ${PRICE.minutes} хвилин.`,
   },
   {
     question: 'Як часто потрібно зустрічатися?',

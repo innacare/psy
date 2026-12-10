@@ -1,7 +1,7 @@
 import {ReactNode} from 'react';
 import type {Metadata, Viewport} from 'next';
 import {Comfortaa, Nunito} from 'next/font/google';
-import JsonLd from 'components/JsonLd';
+import Analytics from 'components/Analytics';
 import {PAGE_URL, PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE} from 'config/site';
 import './globals.css';
 
@@ -58,7 +58,7 @@ const RootLayout = ({children}: Readonly<{children: ReactNode}>) => (
   <html lang="uk" className={`${comfortaa.variable} ${nunito.variable}`}>
     <body>
       {children}
-      <JsonLd />
+      <Analytics />
     </body>
   </html>
 );

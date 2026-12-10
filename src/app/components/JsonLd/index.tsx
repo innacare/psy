@@ -1,11 +1,22 @@
-import {LINKS, PAGE_URL, PERSON_NAME, PRICE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, withBase} from 'config/site';
+import {
+  JOB_TITLE,
+  LINKS,
+  PAGE_URL,
+  PERSON_NAME,
+  PRICE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_ORIGIN,
+  SOCIALS,
+  withBase,
+} from 'config/site';
 import {faqItems} from 'components/Faq/utils';
 import {scopeItems} from 'components/Scope/utils';
 
 const personId = `${PAGE_URL}#person`;
 const serviceId = `${PAGE_URL}#service`;
 const photo = `${SITE_ORIGIN}${withBase('/images/about.webp')}`;
-const sameAs = [LINKS.instagram, LINKS.telegram];
+const sameAs = [...SOCIALS.map(({href}) => href), LINKS.unityClinic];
 
 const graph = [
   {
@@ -21,7 +32,7 @@ const graph = [
     '@type': 'Person',
     '@id': personId,
     name: PERSON_NAME,
-    jobTitle: 'Психолог, магістр клінічної психології',
+    jobTitle: JOB_TITLE,
     description: SITE_DESCRIPTION,
     url: PAGE_URL,
     image: photo,
@@ -29,6 +40,14 @@ const graph = [
     sameAs,
     knowsAbout: ['Когнітивно-поведінкова терапія (КПТ)', ...scopeItems.map(({text}) => text)],
     knowsLanguage: 'uk',
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: 'Київський національний університет імені Тараса Шевченка',
+    },
+    affiliation: {
+      '@type': 'EducationalOrganization',
+      name: 'Український інститут когнітивно-поведінкової терапії (УІКПТ)',
+    },
   },
   {
     '@type': 'ProfessionalService',
@@ -49,7 +68,7 @@ const graph = [
       price: PRICE.amount,
       priceCurrency: PRICE.currency,
       availability: 'https://schema.org/InStock',
-      url: LINKS.booking,
+      url: `${PAGE_URL}#conditions`,
       itemOffered: {
         '@type': 'Service',
         serviceType: 'Психологічна консультація онлайн',

@@ -3,7 +3,7 @@
 Односторінковий сайт на Next.js (static export) для GitHub Pages.
 
 ```
-npm run dev      # локальна розробка: http://localhost:3000/psy/
+npm run dev      # локальна розробка: http://localhost:3000/
 npm run build    # статичний експорт у out/
 npm run deploy   # публікація out/ у gh-pages
 ```
