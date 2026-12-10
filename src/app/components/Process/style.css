@@ -57,7 +57,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--coral);
+  background: var(--coral-deep);
   color: #fff;
   font: 800 0.9rem var(--sans);
   display: grid;
