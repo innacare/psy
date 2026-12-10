@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import {FOP_NAME, LINKS, PERSON_NAME, PHONE_DISPLAY, SOCIALS, withBase} from 'config/site';
+import {LINKS, PERSON_NAME, PHONE_DISPLAY, SOCIALS, withBase} from 'config/site';
 
 import './style.css';
 
@@ -23,10 +23,6 @@ const Contacts = () => (
             фізособи.
           </p>
         </div>
-        <div className="foot__side">
-          <span>{FOP_NAME}</span>
-          <a href={withBase('/privacy/')}>Політика конфіденційності</a>
-        </div>
       </div>
       <div className="foot">
         <a href={`tel:${LINKS.phone}`} className="foot__tel" data-track="click_phone">
@@ -36,6 +32,7 @@ const Contacts = () => (
           <span>
             © {new Date().getFullYear()} {PERSON_NAME}
           </span>
+          <a href={withBase('/privacy/')}>Політика конфіденційності</a>
         </div>
       </div>
     </div>
