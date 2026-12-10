@@ -146,13 +146,10 @@
   }
 
   .final__cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
+    align-items: center;
+  }
 
-.door {
+  .door {
     height: 360px;
   }
 }

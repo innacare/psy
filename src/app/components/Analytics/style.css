@@ -38,7 +38,12 @@
   .consent {
     flex-direction: column;
     align-items: stretch;
-    bottom: calc(84px + env(safe-area-inset-bottom));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  /* На головній над нижньою кнопкою запису. */
+  body:has(.mbar) .consent {
+    bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
   .consent__btns .btn {

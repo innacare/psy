@@ -5,10 +5,30 @@
 }
 
 .foot__official {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 32px;
+  flex-wrap: wrap;
   background: rgba(255, 255, 255, 0.6);
   border-radius: 24px;
   padding: 24px 26px;
   margin-bottom: 26px;
+}
+
+.foot__side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.foot__side a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot__side a:hover {
+  color: var(--ink);
 }
 
 .foot__title {
@@ -63,13 +83,4 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-}
-
-.foot__legal a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.foot__legal a:hover {
-  color: var(--ink);
 }

@@ -14,6 +14,44 @@ export const SITE_NAME = 'Інна Ларіна — психолог';
 export const PERSON_NAME = 'Інна Ларіна';
 export const FOP_NAME = 'ФОП Ларіна Інна Миколаївна';
 
+// Реквізити ФОП: блок «Реквізити» і посилання на оплату беруть значення тільки звідси.
+export const FOP = {
+  name: FOP_NAME,
+  code: '3493112145',
+  iban: 'UA633220010000026005370088611',
+  purpose: 'за психологічні послуги',
+};
+
+// Платіжне посилання НБУ (постанова № 97 від 19.08.2025, формат 002): на телефоні відкриває застосунок банку
+// з уже заповненими реквізитами й сумою. Той самий рядок кодується в QR для оплати з комп'ютера.
+const toBase64Url = (text: string) => {
+  let binary = '';
+  new TextEncoder().encode(text).forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+const paymentData = [
+  'BCD',
+  '002',
+  '1', // UTF-8
+  'UCT',
+  '', // BIC: зарезервовано
+  FOP.name,
+  FOP.iban,
+  `UAH${PRICE.amount}`,
+  FOP.code,
+  '', // ціль: зарезервовано
+  '', // reference: зарезервовано
+  FOP.purpose,
+  '', // дисплей: зарезервовано
+]
+  .map((line) => `${line}\n`)
+  .join('');
+
+const PAYMENT_LINK = `https://bank.gov.ua/qr/${toBase64Url(paymentData)}`;
+
 // Кваліфікація: тільки ці формулювання (п. 6.2 ТЗ). Заборонені слова див. у ТЗ, розділ «На сайте не писать».
 export const QUALIFICATION_SHORT = 'Психологиня КПТ · магістр психології';
 export const JOB_TITLE = 'Психологиня КПТ, магістр психології';
@@ -29,7 +67,7 @@ export const LINKS = {
   bookingTelegram: `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(BOOKING_TEXT)}`,
   // Друга кнопка: форма заявки.
   form: 'https://forms.gle/sBYDg12JjqXixNGU8',
-  payment: 'https://next.privat24.ua/payments/dashboard',
+  payment: PAYMENT_LINK,
   instagram: 'https://www.instagram.com/innacare.psy/',
   telegram: `https://t.me/${TELEGRAM_USER}`,
   tiktok: 'https://www.tiktok.com/@innacare.psy',
@@ -39,6 +77,9 @@ export const LINKS = {
   unityClinic: 'https://www.unity-clinic.com.ua/about/larina-inna/',
   phone: '+380933076225',
 };
+
+// Телефон для показу: +380 93 307 62 25 (у tel: і JSON-LD — без пробілів).
+export const PHONE_DISPLAY = LINKS.phone.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
 
 // Офіційні сторінки: футер («Мої офіційні сторінки»), /links/ і JSON-LD sameAs.
 export const SOCIALS = [

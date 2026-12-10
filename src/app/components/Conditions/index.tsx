@@ -1,5 +1,6 @@
 import {LINKS, PRICE} from 'config/site';
 import Clock from './Clock';
+import PaymentQr from './PaymentQr';
 import Requisites from './Requisites';
 import Certificates from './Certificates';
 import {educationItems} from './utils';
@@ -19,15 +20,20 @@ const Conditions = () => (
           <p>одна сесія, {PRICE.minutes} хвилин тільки для вас</p>
         </div>
         <div className="appt">
-          <div className="l">Вартість</div>
-          <h3>Онлайн консультація</h3>
-          <div className="dur">Тривалість {PRICE.minutes} хв</div>
-          <div className="sum">
-            {PRICE.amount}
-            <span>грн</span>
+          <div className="appt__head">
+            <div>
+              <div className="l">Вартість</div>
+              <h3>Онлайн консультація</h3>
+              <div className="dur">Тривалість {PRICE.minutes} хв</div>
+              <div className="sum">
+                {PRICE.amount}
+                <span>грн</span>
+              </div>
+            </div>
+            <PaymentQr />
           </div>
-          <a className="btn" href={LINKS.payment} target="_blank" rel="noreferrer" data-track="click_payment">
-            Сплатити онлайн
+          <a className="btn pay-link" href={LINKS.payment} target="_blank" rel="noreferrer" data-track="click_payment">
+            Сплатити в застосунку банку
           </a>
           <Requisites />
         </div>

@@ -28,7 +28,7 @@ const Links = () => (
     <h1>{PERSON_NAME}</h1>
     <p className="links__q">{QUALIFICATION_SHORT}</p>
     <p className="links__price">
-      Онлайн-консультація · {PRICE.minutes} хв · {PRICE.amount} грн
+      Онлайн-консультація · {PRICE.minutes} хв · {PRICE.amount}&nbsp;грн
     </p>
 
     <nav className="links__list" aria-label="Посилання">

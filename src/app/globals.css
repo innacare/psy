@@ -68,6 +68,7 @@ h3 {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 h2 {
@@ -108,6 +109,7 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  text-align: center;
   font: 800 1.02rem var(--sans);
   padding: 17px 32px;
   border: 0;
@@ -121,9 +123,11 @@ h2 {
     background 0.2s;
 }
 
-.btn:hover {
-  background: var(--coral-dark);
-  transform: translateY(-2px) scale(1.02);
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--coral-dark);
+    transform: translateY(-2px) scale(1.02);
+  }
 }
 
 .btn--soft {
@@ -168,11 +172,22 @@ summary:focus-visible {
 @media (max-width: 760px) {
   body {
     font-size: 17px;
+  }
+
+  /* Місце під нижню кнопку запису (є лише на головній). */
+  body:has(.mbar) {
     padding-bottom: 84px;
   }
 
   section {
     padding: 60px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn {
+    padding: 15px 18px;
+    font-size: 0.95rem;
   }
 }
 

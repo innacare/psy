@@ -43,7 +43,15 @@ const Certificates = () => {
         })}
       </div>
       <dialog ref={dialog} onClick={() => dialog.current?.close()} onClose={() => setCurrent(null)}>
-        {current !== null && <img src={withBase(`/images/certificate_${current.id}.webp`)} alt={current.alt} />}
+        <button type="button" className="dialog__close" aria-label="Закрити">
+          ×
+        </button>
+        {current !== null && (
+          <figure>
+            <img src={withBase(`/images/certificate_${current.id}.webp`)} alt={current.alt} />
+            <figcaption>{current.alt}</figcaption>
+          </figure>
+        )}
       </dialog>
     </>
   );

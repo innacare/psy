@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import Header from 'components/Header';
 import Contacts from 'components/Contacts';
 import ConsentReset from 'components/Analytics/ConsentReset';
-import {FOP_NAME, LINKS, PAGE_URL, PERSON_NAME} from 'config/site';
+import {FOP_NAME, LINKS, PAGE_URL, PERSON_NAME, PHONE_DISPLAY} from 'config/site';
 
 import './style.css';
 
@@ -26,8 +26,8 @@ const Privacy = () => (
       <p className="doc__date">Оновлено: 10 грудня 2026 року</p>
 
       <p>
-        Ця сторінка пояснює, які дані збирає сайт психологині Інни Ларіної, навіщо і як ними можна керувати. Відповідальна за
-        обробку даних: {FOP_NAME}.
+        Ця сторінка пояснює, які дані збирає сайт психологині Інни Ларіної, навіщо і як ними можна керувати.
+        Відповідальна за обробку даних: {FOP_NAME}.
       </p>
 
       <h2>Що сайт не збирає</h2>
@@ -40,9 +40,9 @@ const Privacy = () => (
       <ul>
         <li>
           <b>Аналітика відвідувань</b> (Google Analytics 4 і Microsoft Clarity), <b>тільки після вашої згоди</b> в
-          банері cookies: які сторінки ви переглядаєте, на які кнопки натискаєте, як прокручуєте сторінку, з якого
-          сайту чи соцмережі перейшли, тип пристрою і браузера, приблизне місцезнаходження (країна, місто). Clarity
-          також записує анонімні записи сесій (рухи курсора, прокрутка, натискання) без тексту, який ви вводите.
+          банері cookies: які сторінки ви переглядаєте, на які кнопки натискаєте, як прокручуєте сторінку, з якого сайту
+          чи соцмережі перейшли, тип пристрою і браузера, приблизне місцезнаходження (країна, місто). Clarity також
+          записує анонімні записи сесій (рухи курсора, прокрутка, натискання) без тексту, який ви вводите.
         </li>
         <li>
           <b>Технічний запис про ваш вибір щодо cookies</b> зберігається у вашому браузері, щоб банер не з’являвся
@@ -87,7 +87,7 @@ const Privacy = () => (
         <a href={LINKS.telegram} target="_blank" rel="noreferrer">
           Telegram
         </a>{' '}
-        або зателефонуйте: <a href={`tel:${LINKS.phone}`}>{LINKS.phone}</a>.
+        або зателефонуйте: <a href={`tel:${LINKS.phone}`}>{PHONE_DISPLAY}</a>.
       </p>
     </main>
     <Contacts />

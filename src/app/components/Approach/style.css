@@ -135,6 +135,11 @@
     grid-template-columns: 1fr;
   }
 
+  /* У DOM порядок під кільце 2×2 (01, 02, 04, 03); в одну колонку — по черзі. */
+  .loop__n:nth-child(3) {
+    order: 1;
+  }
+
   .loop__c {
     display: none;
   }

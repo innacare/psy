@@ -24,11 +24,11 @@ const Requisites = () => {
 
   return (
     <div className="pay">
-      {fopItems.map(({name, text}) => (
+      {fopItems.map(({name, text, display}) => (
         <div key={name}>
           <b>{name}:</b>
           <button type="button" className="pay__value" title="Скопіювати" onClick={() => copy(text)}>
-            {text}
+            {display ?? text}
           </button>
         </div>
       ))}

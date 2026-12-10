@@ -15,6 +15,7 @@
 
 .brand {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 12px;
   font-family: var(--disp);
@@ -35,6 +36,7 @@
 }
 
 .menu a {
+  white-space: nowrap;
   padding: 9px 16px;
   border-radius: 999px;
   font-weight: 700;
@@ -55,8 +57,14 @@
   font-size: 0.95rem;
 }
 
+/* На планшетах меню не вміщується поруч із брендом і кнопкою. */
+@media (max-width: 1023px) {
+  .menu {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
-  .menu,
   .header__cta {
     display: none;
   }

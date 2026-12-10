@@ -172,3 +172,12 @@
     width: 100%;
   }
 }
+
+@media (max-width: 400px) {
+  .hero .pill {
+    align-items: flex-start;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    border-radius: 18px;
+  }
+}

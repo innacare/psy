@@ -12,7 +12,12 @@ const messengers = [
 
 const About = () => (
   <section className="hero" id="about">
-    <svg className="blob" style={{left: -120, top: 40, width: 420}} viewBox="0 0 200 200" aria-hidden="true">
+    <svg
+      className="blob"
+      style={{left: 'max(-120px, calc(50% - 760px))', top: 40, width: 420}}
+      viewBox="0 0 200 200"
+      aria-hidden="true"
+    >
       <path
         fill="#f3e7f7"
         d="M45 -60C58 -48 68 -33 73 -16C79 1 80 20 70 33C61 46 41 53 22 61C3 69 -15 78 -33 73C-52 68 -70 49 -76 29C-82 8 -75 -15 -64 -35C-52 -55 -36 -72 -17 -76C2 -80 31 -72 45 -60Z"
@@ -21,14 +26,17 @@ const About = () => (
     </svg>
     <div className="wrap hero__grid">
       <div>
-        <div className="pill">🌿 {QUALIFICATION_SHORT}</div>
+        <div className="pill">
+          <span aria-hidden="true">🌿</span>
+          <span>{QUALIFICATION_SHORT}</span>
+        </div>
         <h1>
           Психолог онлайн <mark>Інна Ларіна</mark> — КПТ при тривозі, депресії, вигоранні
         </h1>
         <p className="hero__sub">Психологічна допомога у доказовому підході (КПТ)</p>
         <p className="lead">
-          Працюю з тривогою, депресивними станами та вигоранням. Допомагаю знайти внутрішній ресурс та навчитися керувати
-          своїм життям за допомогою науково підтверджених методів.
+          Працюю з тривогою, депресивними станами та вигоранням. Допомагаю знайти внутрішній ресурс та навчитися
+          керувати своїм життям за допомогою науково підтверджених методів.
         </p>
         <div className="hero__cta">
           <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
