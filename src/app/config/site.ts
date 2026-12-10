@@ -19,7 +19,7 @@ export const QUALIFICATION_SHORT = 'Психологиня КПТ · магіс�
 export const JOB_TITLE = 'Психологиня КПТ, магістр психології';
 
 export const SITE_TITLE = 'Інна Ларіна — психолог онлайн | КПТ, тривога, депресія, вигорання';
-export const SITE_DESCRIPTION = `Психологиня КПТ Інна Ларіна, магістр психології. Онлайн-консультації при тривозі, депресії, вигоранні, РДУГ. Сесія ${PRICE.minutes} хв у Telegram, Meet, Zoom чи Viber.`;
+export const SITE_DESCRIPTION = `Психологиня КПТ Інна Ларіна, магістр психології. Онлайн-консультації (${PRICE.minutes} хв) при тривозі, депресії, вигоранні, РДУГ — у Telegram, Zoom, Meet чи Viber.`;
 
 const TELEGRAM_USER = 'larinna21';
 const BOOKING_TEXT = 'Вітаю! Хочу записатися на консультацію';

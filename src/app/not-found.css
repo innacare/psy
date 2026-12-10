@@ -1,0 +1,33 @@
+.nf {
+  max-width: 640px;
+  padding-top: 64px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.nf__code {
+  font: 700 clamp(5rem, 16vw, 8.5rem) / 1 var(--disp);
+  background: linear-gradient(135deg, var(--coral), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+
+.nf h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  margin-bottom: 12px;
+}
+
+.nf__text {
+  color: var(--soft);
+  margin: 0 auto 32px;
+  max-width: 460px;
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}

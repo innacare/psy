@@ -39,12 +39,6 @@ const Conditions = () => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="edu__also">
-          Мене можна знайти також:{' '}
-          <a href={LINKS.unityClinic} target="_blank" rel="noreferrer">
-            профіль у Unity Clinic
-          </a>
-        </p>
         <p className="lead">Дипломи та сертифікати. Натисніть, щоб збільшити.</p>
         <Certificates />
       </div>
