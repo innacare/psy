@@ -1,0 +1,4 @@
+:HL["/_next/static/chunks/04_m6df54_7le.css","style"]
+:HL["/_next/static/chunks/0_rbqa_8qg630.css","style"]
+:HL["/_next/static/chunks/099jgqgw~y7vk.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"8jO1HWCnoBvK2kaew8-ti"}
