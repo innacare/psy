@@ -1,3 +1,4 @@
+import {withBase} from 'config/site';
 import './style.css';
 
 const loop = [
@@ -22,8 +23,8 @@ const Approach = () => (
             <div className="pill">Підхід</div>
             <h2 id="approach-title">Що таке КПТ простими словами</h2>
             <p className="lead">
-              Когнітивно-поведінкова терапія виходить з того, що нас засмучує не сама подія, а те, як ми її трактуємо. Це
-              один із найбільш досліджених методів психотерапії.
+              Когнітивно-поведінкова терапія виходить з того, що нас засмучує не сама подія, а те, як ми її трактуємо.
+              Це один із найбільш досліджених методів психотерапії.
             </p>
             <ul className="points">
               {points.map((text) => (
@@ -35,6 +36,9 @@ const Approach = () => (
                 </li>
               ))}
             </ul>
+            <a className="form-link" href={withBase('/kpt/')}>
+              Детальніше про КПТ
+            </a>
           </div>
           <div className="loop" role="img" aria-label="Цикл: ситуація, думка, емоція, поведінка">
             {loop.map(({n, title, text}) => (

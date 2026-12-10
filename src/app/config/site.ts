@@ -3,6 +3,14 @@ export const SITE_ORIGIN = 'https://innapsycare.com';
 export const BASE_PATH = '';
 
 export const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
+
+// Картинка превью для сторінок, що задають свій openGraph (інакше Next не успадковує opengraph-image.png).
+export const OG_IMAGE = {
+  url: `${SITE_ORIGIN}${BASE_PATH}/opengraph-image.png`,
+  width: 1200,
+  height: 630,
+  alt: 'Інна Ларіна — психолог онлайн, доказовий підхід (КПТ)',
+};
 export const PAGE_URL = `${SITE_URL}/`;
 
 export const withBase = (path: string) => `${BASE_PATH}${path}`;

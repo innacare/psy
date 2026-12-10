@@ -195,7 +195,43 @@
     font-size: 0.86rem;
   }
 
+  .book__more {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
   .book:hover {
     transform: none;
   }
+}
+
+/* Уся «книга» клікабельна, якщо в теми є своя сторінка. */
+.book__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.book__link:focus-visible {
+  outline: none;
+}
+
+.book:has(.book__link:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.book__more {
+  display: inline-block;
+  white-space: nowrap;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.scope__abroad {
+  margin: 8px 0 22px;
+  color: var(--soft);
 }

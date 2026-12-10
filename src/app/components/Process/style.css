@@ -104,3 +104,7 @@
     grid-row: span 2;
   }
 }
+
+.process__more {
+  margin-top: 26px;
+}

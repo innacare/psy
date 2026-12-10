@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import Header from 'components/Header';
 import Contacts from 'components/Contacts';
 import ConsentReset from 'components/Analytics/ConsentReset';
-import {FOP_NAME, LINKS, PAGE_URL, PERSON_NAME, PHONE_DISPLAY} from 'config/site';
+import {FOP_NAME, LINKS, OG_IMAGE, PAGE_URL, PERSON_NAME, PHONE_DISPLAY} from 'config/site';
 
 import './style.css';
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {canonical: URL},
-  openGraph: {type: 'article', url: URL, title: TITLE, description: DESCRIPTION, locale: 'uk_UA'},
+  openGraph: {type: 'article', url: URL, title: TITLE, description: DESCRIPTION, locale: 'uk_UA', images: [OG_IMAGE]},
 };
 
 // Чернетка. Остаточний текст погоджує Інна (п. 11 ТЗ).

@@ -13,7 +13,7 @@ const Scope = () => (
         <p className="lead">Кожна тема це окрема «книга», яку ми можемо відкрити разом.</p>
       </div>
       <ul className="shelf">
-        {scopeItems.map(({text, details, icon}, i) => (
+        {scopeItems.map(({text, details, icon, slug}, i) => (
           <Fragment key={text}>
             <li className="book">
               <div className="ic">
@@ -28,13 +28,32 @@ const Scope = () => (
                   decoding="async"
                 />
               </div>
-              <h3>{text}</h3>
+              <h3>
+                {slug ? (
+                  <a className="book__link" href={withBase(`/${slug}/`)}>
+                    {text}
+                  </a>
+                ) : (
+                  text
+                )}
+              </h3>
               <p>{details}</p>
+              {slug && (
+                <span className="book__more" aria-hidden="true">
+                  Детальніше →
+                </span>
+              )}
             </li>
             {(i + 1) % 4 === 0 && <li className="row-board" aria-hidden="true" />}
           </Fragment>
         ))}
       </ul>
+      <p className="center scope__abroad">
+        Живете за кордоном?{' '}
+        <a className="form-link" href={withBase('/psykholoh-za-kordonom/')}>
+          Консультації українською онлайн
+        </a>
+      </p>
       <div className="center">
         <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
           Почати роботу

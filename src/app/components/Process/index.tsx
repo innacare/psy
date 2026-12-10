@@ -1,3 +1,4 @@
+import {withBase} from 'config/site';
 import './style.css';
 
 const steps = [
@@ -17,7 +18,10 @@ const steps = [
     text: 'Перша сесія: обговорюємо запит і ваші очікування.',
     icon: (
       <>
-        <path d="M6 9h20a4 4 0 014 4v8a4 4 0 01-4 4H16l-6 5v-5H6a4 4 0 01-4-4v-8a4 4 0 014-4z" transform="translate(2 0)" />
+        <path
+          d="M6 9h20a4 4 0 014 4v8a4 4 0 01-4 4H16l-6 5v-5H6a4 4 0 01-4-4v-8a4 4 0 014-4z"
+          transform="translate(2 0)"
+        />
         <path d="M14 17h12M14 22h7" transform="translate(2 0)" />
       </>
     ),
@@ -70,6 +74,11 @@ const Process = () => (
           </li>
         ))}
       </ol>
+      <p className="center process__more">
+        <a className="form-link" href={withBase('/persha-konsultatsiia/')}>
+          Як проходить перша консультація
+        </a>
+      </p>
     </div>
   </section>
 );
