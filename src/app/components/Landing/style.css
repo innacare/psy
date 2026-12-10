@@ -118,6 +118,12 @@
   padding: 6px 2px;
 }
 
+/* Після 112 одразу крапка. */
+.landing .support__tel:last-of-type {
+  margin-right: 0;
+  padding-right: 0;
+}
+
 .landing__body section,
 .landing__steps,
 .landing__faq,
