@@ -6,6 +6,9 @@ import './style.css';
 
 const personId = `${PAGE_URL}#person`;
 
+// Нерозривний пробіл після однолітерних прийменників і сполучників, щоб вони не висіли в кінці рядка.
+const nbsp = (text: string) => text.replace(/(?<=^|[\s(«])([уівзаоїУІВЗАО])\s/g, '$1\u00A0');
+
 const jsonLd = (landing: LandingData, url: string) => ({
   '@context': 'https://schema.org',
   '@graph': [
@@ -16,7 +19,7 @@ const jsonLd = (landing: LandingData, url: string) => ({
       description: landing.description,
       url,
       serviceType: 'Психологічна консультація онлайн',
-      areaServed: 'UA',
+      ...(landing.slug === 'psykholoh-za-kordonom' ? {} : {areaServed: 'UA'}),
       availableChannel: {'@type': 'ServiceChannel', serviceUrl: LINKS.bookingTelegram},
       provider: {'@type': 'Person', '@id': personId, name: PERSON_NAME, url: PAGE_URL},
       offers: {
@@ -59,31 +62,36 @@ const Landing = ({landing}: {landing: LandingData}) => {
         </nav>
 
         <header className="landing__hero">
-          <div className="pill">
-            <span aria-hidden="true">🌿</span>
+          <a className="landing__author" href={withBase('/#about')}>
+            <img src={withBase('/images/about-480.webp')} alt="" width={56} height={56} />
             <span>
-              {PERSON_NAME} · {QUALIFICATION_SHORT}
+              <b>{PERSON_NAME}</b>
+              {QUALIFICATION_SHORT}
             </span>
-          </div>
-          <h1>{landing.h1}</h1>
+          </a>
+          <h1>{nbsp(landing.h1)}</h1>
           <p className="lead">{landing.lead}</p>
           <div className="landing__cta">
             <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
               Записатися на консультацію
             </a>
             <a className="form-link" href={LINKS.form} target="_blank" rel="noreferrer" data-track="click_form">
-              Залишити заявку, я зв’яжуся з вами
+              {'Залишити заявку, я зв’яжуся з\u00A0вами'}
             </a>
           </div>
           <p className="landing__facts">
-            Онлайн · {PRICE.minutes} хв · {PRICE.amount}&nbsp;грн · Telegram, Zoom, Meet чи Viber
+            <span>
+              {`Онлайн · ${PRICE.minutes}\u00A0хв · `}
+              <a href={withBase('/#conditions')}>{`${PRICE.amount}\u00A0грн`}</a>
+            </span>
+            <span>{'Telegram, Zoom, Meet чи\u00A0Viber'}</span>
           </p>
         </header>
 
         <article className="landing__body">
           {landing.sections.map(({title, paragraphs, list}) => (
             <section key={title}>
-              <h2>{title}</h2>
+              <h2>{nbsp(title)}</h2>
               {paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
@@ -98,12 +106,19 @@ const Landing = ({landing}: {landing: LandingData}) => {
           ))}
         </article>
 
+        <aside className="landing__midcta">
+          <p>Впізнали себе? Напишіть мені, і ми домовимося про першу зустріч.</p>
+          <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
+            Записатися
+          </a>
+        </aside>
+
         <section className="landing__steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">{landing.stepsTitle}</h2>
+          <h2 id="steps-title">{nbsp(landing.stepsTitle)}</h2>
           <ol>
             {landing.steps.map(({title, text}) => (
               <li key={title}>
-                <b>{title}</b>
+                <b>{nbsp(title)}</b>
                 <p>{text}</p>
               </li>
             ))}
@@ -138,7 +153,11 @@ const Landing = ({landing}: {landing: LandingData}) => {
                 <a href="tel:7333" className="support__tel">
                   7333
                 </a>
-                (безкоштовно) або за номером 112.
+                (безкоштовно) або за номером
+                <a href="tel:112" className="support__tel">
+                  112
+                </a>
+                .
               </p>
             </div>
           </aside>
@@ -147,12 +166,16 @@ const Landing = ({landing}: {landing: LandingData}) => {
         <section className="landing__final">
           <h2>Зробіть перший крок</h2>
           <p>
-            Перша консультація: {PRICE.minutes} хвилин знайомства і розмови про ваш запит. Ви нічим не зобов’язані
-            продовжувати.
+            {`Перша консультація: ${PRICE.minutes}\u00A0хвилин знайомства і розмови про ваш запит. Продовжувати чи ні, вирішуєте ви.`}
           </p>
           <a className="btn" href={LINKS.bookingTelegram} target="_blank" rel="noreferrer" data-track="click_booking">
             Записатися на консультацію
           </a>
+          {landing.slug !== 'persha-konsultatsiia' && (
+            <a className="form-link landing__first" href={withBase('/persha-konsultatsiia/')}>
+              Як проходить перша консультація
+            </a>
+          )}
         </section>
 
         <nav className="landing__related" aria-label="Інші теми">
@@ -160,7 +183,9 @@ const Landing = ({landing}: {landing: LandingData}) => {
           <ul>
             {related.map(({slug, nav}) => (
               <li key={slug}>
-                <a href={withBase(`/${slug}/`)}>{nav}</a>
+                <a href={withBase(`/${slug}/`)} data-track="click_related">
+                  {nav}
+                </a>
               </li>
             ))}
             <li>

@@ -2,7 +2,7 @@
 export const scopeItems: {text: string; details: string; icon: string; slug?: string}[] = [
   {
     text: 'Тривога та панічні атаки',
-    details: "Нав'язливі думки, постійна напруга",
+    details: "Нав’язливі думки, постійна напруга",
     icon: '/images/anxiety.webp',
     slug: 'tryvoga',
   },

@@ -6,8 +6,8 @@
   max-width: 860px;
 }
 
-/* Глобальний section має нижній відступ 92px; тут відступи задає margin-top. */
-.landing section {
+/* Глобальний section має нижній відступ 92px; тут відступи задає margin-top. Плашку CTA не чіпаємо. */
+.landing section:not(.landing__final) {
   padding: 0;
 }
 
@@ -29,9 +29,42 @@
   padding: 28px 0 12px;
 }
 
+.landing__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+
+.landing__author img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: var(--lilac);
+}
+
+.landing__author b {
+  display: block;
+  font-family: var(--disp);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
 .landing h1 {
   font-size: clamp(1.9rem, 5vw, 3rem);
   margin-bottom: 16px;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.landing h1,
+.landing h2,
+.landing__steps b {
+  text-wrap: balance;
 }
 
 .landing__hero .lead {
@@ -50,6 +83,39 @@
   margin-top: 18px;
   font-size: 0.92rem;
   color: var(--soft);
+}
+
+.landing__facts span + span::before {
+  content: ' · ';
+}
+
+.landing__facts a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.landing__midcta {
+  margin-top: 40px;
+  background: #fff;
+  border-radius: 26px;
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing__midcta p {
+  font-weight: 700;
+}
+
+.landing__midcta .btn {
+  flex: none;
+}
+
+.landing .support__tel {
+  display: inline-block;
+  padding: 6px 2px;
 }
 
 .landing__body section,
@@ -120,6 +186,12 @@
   margin-top: 22px;
 }
 
+.landing__first {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+}
+
 .landing__final {
   background: var(--lilac);
   border-radius: 36px;
@@ -128,7 +200,7 @@
 }
 
 .landing__final p {
-  color: var(--soft);
+  color: var(--ink);
   max-width: 560px;
   margin: 0 auto 24px;
 }
@@ -168,6 +240,19 @@
     grid-template-columns: 1fr;
   }
 
+  .landing__facts span {
+    display: block;
+  }
+
+  .landing__facts span + span::before {
+    content: none;
+  }
+
+  /* На телефоні є нижня кнопка запису. */
+  .landing__midcta {
+    display: none;
+  }
+
   .landing__final {
     padding: 32px 22px;
     border-radius: 30px;
@@ -175,5 +260,22 @@
 
   .landing__final .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing h1 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .landing .landing__final {
+    padding: 28px 12px;
+  }
+
+  .landing__final .btn {
+    padding-inline: 12px;
+    font-size: 0.9rem;
   }
 }
